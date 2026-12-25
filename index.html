@@ -1,0 +1,1426 @@
+<!doctype html>
+<!--
+THESIS: E-waste is a materials journey, not a dead end; refuse the generic green-awareness landing page.
+OWN-WORLD: Indian civic wayfinding meets a repair-shop field guide: leaf green, paper white, graphite, sharp citron; bold sans type, ruled routes, hand-drawn material diagrams.
+STORY: Understand the risk, choose repair or safe hand-over, then use practical tools grounded in India's E-Waste Management Rules, 2022.
+FIRST VIEWPORT: A white masthead above a deep-green split hero; oversized promise and two actions left, an illustrated device-to-material loop right.
+FORM: Persuade into Read/Operate; material-flow field guide, staged as an editorial landing page with an interactive route map.
+-->
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#135a41">
+  <meta name="description" content="Give your electronics a second life. Learn safe e-waste reuse, recycling and disposal in India, with practical tools informed by CPCB guidance.">
+  <title>E-Cycle India — Give Your Electronics a Second Life</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #1c2923;
+      --muted: #56665d;
+      --green: #135a41;
+      --green-deep: #0b382a;
+      --green-bright: #d9ff5b;
+      --green-pale: #eaf2ec;
+      --paper: #fff;
+      --line: #d8e1da;
+      --soft: #f5f7f4;
+      --max: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.6; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, summary, select { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid #9bc900; outline-offset: 3px;
+    }
+    img, svg { max-width: 100%; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .skip-link { position: absolute; z-index: 20; top: 8px; left: 8px; padding: 10px 14px; transform: translateY(-160%); background: white; color: var(--ink); }
+    .skip-link:focus { transform: translateY(0); }
+    .topline { background: var(--green-deep); color: #fff; font-size: 12px; letter-spacing: .035em; }
+    .topline .wrap { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .topline a { color: #e3f6aa; text-underline-offset: 3px; }
+    .masthead { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.97); }
+    .nav-row { min-height: 76px; display: flex; align-items: center; gap: 25px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: 0 0 auto; }
+    .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50% 50% 50% 12%; background: var(--green); color: var(--green-bright); transform: rotate(-8deg); }
+    .brand-mark svg { width: 24px; transform: rotate(8deg); }
+    .brand-name { font-size: 17px; font-weight: 850; letter-spacing: -.055em; line-height: 1.05; }
+    .brand-name span { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .main-nav { display: flex; align-items: center; gap: 20px; margin-left: auto; font-size: 13px; font-weight: 700; }
+    .main-nav > a, .main-nav summary { text-decoration: none; }
+    .main-nav > a:hover, .main-nav summary:hover { color: var(--green); }
+    .nav-menu { position: relative; }
+    .nav-menu summary { list-style: none; }
+    .nav-menu summary::-webkit-details-marker { display: none; }
+    .nav-menu summary::after { content: "⌄"; margin-left: 5px; color: var(--green); }
+    .menu-pop { position: absolute; z-index: 11; top: calc(100% + 15px); left: -18px; width: 210px; padding: 9px; border: 1px solid var(--line); background: #fff; box-shadow: 0 12px 30px #17291d1a; }
+    .menu-pop a { display: block; padding: 8px 10px; border-radius: 3px; text-decoration: none; }
+    .menu-pop a:hover { background: var(--green-pale); color: var(--green-deep); }
+    .nav-action { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 15px; background: var(--green); color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .nav-action:hover, .button-dark:hover { background: var(--green-deep); }
+    .menu-toggle { display: none; width: 42px; height: 42px; margin-left: auto; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 21px; }
+
+    .hero { overflow: hidden; background: var(--green); color: #fff; }
+    .hero-inner { min-height: 540px; display: grid; grid-template-columns: 1fr .95fr; align-items: center; gap: 44px; padding-block: 62px; }
+    .hero-copy { max-width: 590px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 22px; color: #e1f3a5; font-size: 12px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .hero-tag::before { content: ""; width: 25px; height: 2px; background: var(--green-bright); }
+    h1 { max-width: 690px; margin: 0; font-size: clamp(48px, 7.3vw, 88px); font-weight: 850; letter-spacing: -.075em; line-height: .96; }
+    h1 em { color: var(--green-bright); font-style: normal; }
+    .hero-deck { max-width: 520px; margin: 24px 0 0; color: #e2eee7; font-size: clamp(17px, 2vw, 20px); line-height: 1.55; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .button-lime, .button-outline, .button-dark, .button-plain {
+      display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 0; font-size: 14px; font-weight: 800; text-decoration: none; transition: background .16s ease, transform .16s ease;
+    }
+    .button-lime { background: var(--green-bright); color: var(--green-deep); }
+    .button-lime:hover { background: #e6ff91; transform: translateY(-2px); }
+    .button-outline { border: 1px solid #ffffff80; background: transparent; color: #fff; }
+    .button-outline:hover { background: #ffffff19; }
+    .button-dark { background: var(--green); color: white; }
+    .button-plain { border: 1px solid var(--line); background: white; color: var(--ink); }
+    .button-plain:hover { background: var(--green-pale); }
+    .hero-note { margin: 20px 0 0; color: #d1e2d7; font-size: 12px; }
+    .hero-art { position: relative; min-height: 405px; display: grid; place-items: center; }
+    .hero-art::before { content: ""; position: absolute; width: min(91%, 410px); aspect-ratio: 1; border: 1px solid #ffffff35; border-radius: 50%; }
+    .hero-art::after { content: ""; position: absolute; width: min(72%, 325px); aspect-ratio: 1; border: 1px dashed #d9ff5b9c; border-radius: 50%; }
+    .orbit-label { position: absolute; z-index: 1; padding: 7px 10px; background: var(--green-bright); color: var(--green-deep); font-size: 11px; font-weight: 850; letter-spacing: .035em; }
+    .orbit-label.label-top { top: 12%; right: 3%; }
+    .orbit-label.label-bottom { bottom: 11%; left: 2%; }
+    .hero-illustration { position: relative; z-index: 1; width: min(100%, 440px); }
+    .hero-caption { position: absolute; z-index: 2; right: 0; bottom: 1%; color: #dcece3; font-size: 11px; }
+    .route-strip { border-bottom: 1px solid var(--line); background: var(--soft); }
+    .route-strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 70px; }
+    .route-title { font-size: 13px; font-weight: 850; }
+    .route-steps { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .route-steps b { color: var(--green); }
+    .route-arrow { color: #87958a; }
+
+    .search-section { padding: 44px 0 30px; }
+    .search-bar { display: flex; align-items: center; gap: 12px; padding: 11px 12px 11px 18px; border: 1px solid #bdcbc0; background: white; }
+    .search-bar svg { width: 20px; flex: 0 0 auto; color: var(--green); }
+    .search-bar input { min-width: 0; flex: 1; border: 0; outline: none; color: var(--ink); }
+    .search-bar input:focus-visible { outline: none; }
+    .search-bar button { min-height: 41px; padding: 0 17px; border: 0; background: var(--green); color: #fff; font-size: 13px; font-weight: 800; }
+    .search-results { margin-top: 12px; padding: 16px 18px; border: 1px solid var(--line); background: var(--soft); }
+    .search-results[hidden] { display: none; }
+    .search-results p { margin: 0 0 8px; font-size: 13px; }
+    .search-results ul { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+    .search-results a { color: var(--green); font-size: 13px; font-weight: 800; }
+
+    section.content-section { padding: 96px 0; }
+    .section-heading { max-width: 760px; margin-bottom: 40px; }
+    .section-heading h2 { margin: 0; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.03; letter-spacing: -.065em; }
+    .section-heading p { max-width: 650px; margin: 17px 0 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .section-label { margin: 0 0 12px; color: var(--green); font-size: 11px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .stats-section { padding: 48px 0 65px; background: #f5f7f4; }
+    .stats-intro { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 25px; }
+    .stats-intro h2 { max-width: 500px; margin: 0; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.05; letter-spacing: -.055em; }
+    .stats-intro p { max-width: 460px; margin: 0; color: var(--muted); font-size: 13px; }
+    .stat-line { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid #cbd6ce; }
+    .stat-item { padding: 23px 26px 20px 0; }
+    .stat-item + .stat-item { padding-left: 26px; border-left: 1px solid #cbd6ce; }
+    .stat-number { display: block; color: var(--green); font-size: clamp(32px, 4vw, 49px); font-weight: 850; letter-spacing: -.07em; line-height: 1; }
+    .stat-caption { display: block; max-width: 260px; margin-top: 9px; color: var(--ink); font-size: 13px; font-weight: 650; line-height: 1.4; }
+    .stat-source { display: block; margin-top: 9px; color: var(--muted); font-size: 11px; }
+    .stat-source a { text-underline-offset: 2px; }
+
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; }
+    .definition { padding: 25px 0 0; border-top: 3px solid var(--green); }
+    .definition blockquote { margin: 0; font-size: clamp(25px, 3.2vw, 38px); font-weight: 750; line-height: 1.22; letter-spacing: -.045em; }
+    .definition p { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+    .type-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+    .type-item { padding: 17px 0; border-top: 1px solid var(--line); }
+    .type-item strong { display: block; font-size: 15px; }
+    .type-item p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .callout { margin-top: 26px; padding: 18px 20px; background: var(--green-pale); }
+    .callout p { margin: 0; font-size: 13px; }
+    .callout a { color: var(--green-deep); font-weight: 800; text-underline-offset: 3px; }
+
+    .disposal { background: var(--green-deep); color: white; }
+    .disposal .section-label { color: var(--green-bright); }
+    .disposal .section-heading p { color: #d4e4da; }
+    .disposal-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #ffffff4d; border-bottom: 1px solid #ffffff4d; }
+    .dispose-step { min-height: 215px; padding: 25px 22px 26px 0; }
+    .dispose-step + .dispose-step { padding-left: 22px; border-left: 1px solid #ffffff4d; }
+    .step-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--green-bright); border-radius: 50%; color: var(--green-bright); font-size: 15px; font-weight: 800; }
+    .dispose-step h3 { margin: 21px 0 8px; font-size: 19px; letter-spacing: -.025em; }
+    .dispose-step p { max-width: 230px; margin: 0; color: #d0e0d6; font-size: 13px; line-height: 1.6; }
+    .warning-line { display: flex; align-items: flex-start; gap: 12px; margin-top: 23px; color: #e0eee4; font-size: 13px; }
+    .warning-line strong { color: var(--green-bright); }
+
+    .recycle-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 74px; align-items: center; }
+    .recycle-art { padding: 20px 15px; background: var(--green-pale); }
+    .recycle-art svg { display: block; width: 100%; }
+    .process-list { border-top: 1px solid var(--line); }
+    .process-row { display: grid; grid-template-columns: 38px 1fr; gap: 14px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .process-row span { color: var(--green); font-size: 12px; font-weight: 850; }
+    .process-row h3 { margin: 0; font-size: 15px; }
+    .process-row p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .fine-print { margin: 17px 0 0; color: var(--muted); font-size: 11px; }
+
+    .reuse-section { background: #f5f7f4; }
+    .reuse-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+    .reuse-column { padding-top: 18px; border-top: 3px solid var(--green); }
+    .reuse-column .large-letter { color: #a4c4ae; font-size: 44px; font-weight: 850; letter-spacing: -.07em; line-height: 1; }
+    .reuse-column h3 { margin: 18px 0 8px; font-size: 21px; letter-spacing: -.04em; }
+    .reuse-column p { margin: 0; color: var(--muted); font-size: 14px; }
+    .reuse-column a { display: inline-block; margin-top: 14px; color: var(--green); font-size: 13px; font-weight: 800; text-underline-offset: 3px; }
+    .impact-band { display: grid; grid-template-columns: .8fr 1.2fr; gap: 75px; align-items: start; }
+    .impact-graphic { display: grid; min-height: 300px; place-items: center; background: var(--green); color: var(--green-bright); }
+    .impact-graphic svg { width: 180px; }
+    .impact-facts { border-top: 1px solid var(--line); }
+    .impact-fact { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .impact-fact h3 { margin: 0; font-size: 17px; }
+    .impact-fact p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .impact-caveat { margin-top: 17px; color: var(--muted); font-size: 12px; }
+
+    .locator { background: var(--green-pale); }
+    .tool-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
+    .tool-layout .section-heading { margin: 0; }
+    .tool-panel { padding: 26px; border: 1px solid #cbd8ce; background: white; }
+    .field-label { display: block; margin: 0 0 7px; font-size: 13px; font-weight: 800; }
+    .input-row { display: flex; gap: 9px; }
+    .input-row input, .input-row select, .form-field input, .form-field textarea, .form-field select {
+      width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #aebdb2; border-radius: 0; background: #fff; color: var(--ink);
+    }
+    .input-row button { flex: 0 0 auto; }
+    .tool-note { margin: 13px 0 0; color: var(--muted); font-size: 12px; }
+    .tool-output { margin-top: 18px; padding: 17px; border-top: 2px solid var(--green); background: var(--soft); }
+    .tool-output[hidden] { display: none; }
+    .tool-output p { margin: 0; font-size: 13px; }
+    .tool-output p + p { margin-top: 7px; }
+    .tool-output a { color: var(--green); font-weight: 800; text-underline-offset: 2px; }
+
+    .calculator { background: var(--green-deep); color: white; }
+    .calculator .section-label { color: var(--green-bright); }
+    .calculator .section-heading p { color: #d5e5da; }
+    .calculator .tool-panel { border-color: #547764; background: #164b37; }
+    .calculator .field-label { color: #f2f8f3; }
+    .calc-form { display: grid; grid-template-columns: 1.25fr .7fr 1fr auto; align-items: end; gap: 12px; }
+    .calc-form input, .calc-form select { min-height: 48px; }
+    .calculator .tool-output { border-color: var(--green-bright); background: #0f3f2d; }
+    .calculator .tool-output p { color: #f2f8f3; }
+    .calculator .tool-output strong { color: var(--green-bright); }
+    .calculator .tool-note { color: #d5e5da; }
+    .device-result h3 { margin: 21px 0 7px; color: var(--green-bright); font-size: 17px; }
+    .device-result .result-intro { margin: 0; color: #e4eee7; font-size: 13px; }
+    .device-result .condition-guidance { margin-top: 14px; padding: 13px; border: 1px solid #71937f; color: #f2f8f3; }
+    .device-result .condition-guidance.unsafe { border-color: #f2a58e; background: #5a2e25; }
+    .device-result ul { margin: 0; padding-left: 19px; color: #e4eee7; font-size: 13px; }
+    .device-result li + li { margin-top: 7px; }
+    .device-result .component-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .component-item { padding: 12px; border: 1px solid #456e57; }
+    .component-item strong { display: block; margin-bottom: 5px; color: #f2f8f3; font-size: 13px; }
+    .component-item span { display: block; color: #d5e5da; font-size: 12px; line-height: 1.5; }
+    .device-result .source-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 15px; }
+    .device-result .source-links a { color: var(--green-bright); font-size: 12px; }
+
+    .quiz-section { background: #f5f7f4; }
+    .quiz-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; }
+    .quiz-box { padding: 28px; border: 1px solid var(--line); background: white; }
+    .quiz-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 750; }
+    .quiz-question { margin: 21px 0; font-size: 23px; line-height: 1.25; letter-spacing: -.035em; }
+    .quiz-options { display: grid; gap: 9px; }
+    .quiz-option { width: 100%; min-height: 47px; padding: 10px 13px; border: 1px solid #cbd5ce; background: #fff; color: var(--ink); text-align: left; }
+    .quiz-option:hover:not(:disabled) { border-color: var(--green); background: var(--green-pale); }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option.correct { border-color: #317b47; background: #e7f4e5; }
+    .quiz-option.incorrect { border-color: #ae4b3b; background: #f9eae5; }
+    .quiz-feedback { min-height: 26px; margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+    .quiz-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
+    .quiz-controls button { min-height: 42px; padding: 0 15px; }
+    .quiz-controls button:disabled { opacity: .48; cursor: not-allowed; }
+
+    .assistant { background: #eaf2ec; }
+    .assistant .tool-panel { border-color: #cbd8ce; }
+    .assistant-prompts { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 0; }
+    .assistant-prompts button { padding: 7px 10px; border: 1px solid #b9c9bd; background: white; color: var(--green-deep); font-size: 11px; font-weight: 750; }
+    .assistant-prompts button:hover { background: var(--green-pale); }
+    .assistant-answer { line-height: 1.6; }
+    .assistant-answer strong { display: block; margin-bottom: 5px; }
+
+    .contact-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 75px; align-items: start; }
+    .contact-layout .section-heading { margin: 0; }
+    .contact-meta { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .contact-meta a { color: var(--green); font-weight: 800; }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-field { min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 800; }
+    .form-field textarea { min-height: 125px; resize: vertical; }
+    .contact-form button { justify-self: start; min-height: 45px; }
+    .form-status { grid-column: 1 / -1; margin: 0; color: var(--green-deep); font-size: 13px; }
+    .footer { padding: 46px 0 25px; background: var(--green-deep); color: white; }
+    .footer-top { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 50px; padding-bottom: 35px; }
+    .footer .brand-name span { color: #bdd2c4; }
+    .footer-summary { max-width: 300px; margin: 16px 0 0; color: #c8dacf; font-size: 13px; }
+    .footer h2 { margin: 0 0 12px; color: var(--green-bright); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+    .footer-links { display: grid; gap: 7px; }
+    .footer-links a { width: fit-content; color: #e2ede5; font-size: 13px; text-underline-offset: 3px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 17px; border-top: 1px solid #ffffff40; color: #c8dacf; font-size: 11px; }
+    .footer-bottom a { color: #e7f5a9; }
+    .back-top { color: var(--green-bright); font-weight: 800; text-decoration: none; }
+
+    @media (max-width: 950px) {
+      .nav-row { gap: 15px; }
+      .main-nav { gap: 13px; font-size: 12px; }
+      .hero-inner { min-height: 500px; gap: 20px; }
+      .hero-art { min-height: 350px; }
+      .about-grid, .recycle-layout, .impact-band, .tool-layout, .quiz-layout, .contact-layout { gap: 42px; }
+      .calc-form { grid-template-columns: 1fr 1fr; }
+      .calc-form button { grid-column: 1 / -1; }
+      .disposal-flow { grid-template-columns: 1fr 1fr; }
+      .dispose-step:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid #ffffff4d; }
+      .dispose-step:nth-child(4) { border-top: 1px solid #ffffff4d; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, var(--max)); }
+      .topline .wrap { justify-content: center; text-align: center; }
+      .topline .reference-top { display: none; }
+      .nav-row { min-height: 66px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .main-nav { position: absolute; top: 100%; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 16px; border-bottom: 1px solid var(--line); background: #fff; box-shadow: 0 16px 25px #17291d15; font-size: 14px; }
+      .main-nav.open { display: flex; flex-direction: column; }
+      .main-nav > a, .main-nav summary { display: block; padding: 10px 0; }
+      .nav-menu { border-bottom: 1px solid var(--line); }
+      .menu-pop { position: static; width: 100%; padding: 0 0 8px 13px; border: 0; box-shadow: none; }
+      .nav-action { display: none; }
+      .hero-inner { min-height: unset; grid-template-columns: 1fr; gap: 5px; padding-block: 53px 25px; }
+      .hero-copy { position: relative; z-index: 2; }
+      h1 { max-width: 580px; font-size: clamp(52px, 12vw, 78px); }
+      .hero-art { min-height: 300px; margin-top: -6px; }
+      .hero-illustration { width: min(82%, 350px); }
+      .hero-art::before { width: min(78%, 320px); }
+      .hero-art::after { width: min(62%, 255px); }
+      .orbit-label.label-top { top: 8%; right: 4%; }
+      .orbit-label.label-bottom { bottom: 8%; left: 3%; }
+      .hero-caption { right: 0; bottom: 0; font-size: 10px; }
+      .route-strip .wrap { align-items: flex-start; flex-direction: column; justify-content: center; gap: 6px; padding-block: 15px; }
+      .search-section { padding-top: 27px; }
+      section.content-section { padding: 72px 0; }
+      .stats-intro { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .about-grid, .recycle-layout, .impact-band, .tool-layout, .quiz-layout, .contact-layout { grid-template-columns: 1fr; gap: 34px; }
+      .about-grid { gap: 36px; }
+      .recycle-art { order: 2; }
+      .reuse-columns { gap: 24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand-name { font-size: 16px; }
+      .hero-inner { padding-top: 45px; }
+      .hero-tag { margin-bottom: 17px; }
+      h1 { font-size: clamp(48px, 14vw, 68px); }
+      .hero-deck { margin-top: 18px; font-size: 16px; }
+      .hero-actions { gap: 9px; margin-top: 23px; }
+      .button-lime, .button-outline { min-height: 46px; padding-inline: 13px; font-size: 12px; }
+      .hero-art { min-height: 250px; }
+      .orbit-label { padding: 6px 8px; font-size: 9px; }
+      .hero-caption { bottom: -3px; font-size: 9px; }
+      .route-steps { gap: 6px; font-size: 11px; }
+      .search-bar { gap: 8px; padding-left: 12px; }
+      .search-bar button { min-height: 39px; padding-inline: 11px; font-size: 12px; }
+      .search-bar input { font-size: 13px; }
+      section.content-section { padding: 61px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .section-heading p { font-size: 15px; }
+      .stat-line { grid-template-columns: 1fr; }
+      .stat-item, .stat-item + .stat-item { display: grid; grid-template-columns: 120px 1fr; gap: 0 12px; align-items: center; padding: 16px 0; border-left: 0; }
+      .stat-item + .stat-item { border-top: 1px solid #cbd6ce; }
+      .stat-number { grid-row: span 2; font-size: 35px; }
+      .stat-caption { margin: 0; }
+      .stat-source { margin-top: 4px; }
+      .type-list { grid-template-columns: 1fr; }
+      .disposal-flow { grid-template-columns: 1fr; }
+      .dispose-step, .dispose-step + .dispose-step { min-height: 0; padding: 18px 0; border-left: 0; border-top: 1px solid #ffffff4d; }
+      .dispose-step:first-child { border-top: 0; }
+      .dispose-step h3 { margin-top: 13px; }
+      .dispose-step p { max-width: none; }
+      .reuse-columns { grid-template-columns: 1fr; gap: 24px; }
+      .reuse-column { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; }
+      .reuse-column .large-letter { grid-row: span 3; }
+      .reuse-column h3 { margin: 0 0 5px; }
+      .reuse-column a { margin-top: 8px; }
+      .impact-graphic { min-height: 230px; }
+      .tool-panel { padding: 19px; }
+      .input-row { flex-direction: column; }
+      .input-row button { min-height: 45px; }
+        .calc-form { grid-template-columns: 1fr 100px; }
+      .calc-form button { grid-column: 1 / -1; width: 100%; }
+        .device-result .component-list { grid-template-columns: 1fr; }
+      .quiz-box { padding: 19px; }
+      .quiz-question { font-size: 20px; }
+      .contact-form { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: auto; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 27px 18px; }
+      .footer-bottom { flex-direction: column; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topline">
+    <div class="wrap">
+      <span>Small choices. A cleaner electronics cycle.</span>
+      <a class="reference-top" href="https://eprewaste.cpcb.gov.in/" target="_blank" rel="noreferrer">CPCB E-Waste Management System ↗</a>
+    </div>
+  </div>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" aria-label="E-Cycle India home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12.1 3.1c-4.3 1.2-7.3 5.2-6.8 9.5.4 3.4 3.2 5.8 6.5 5.8 4 0 6.5-3.1 6.5-7.3 0-3.2-2-6.3-6.2-8Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 15.8c1.8-3.2 4.4-5.8 8.2-7.7M10.7 12.1l-.2-3.4m3 1.1 2.9 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-name">E-Cycle India<span>Use it. Repair it. Return it.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button>
+      <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <details class="nav-menu">
+          <summary>Learn</summary>
+          <div class="menu-pop">
+            <a href="#about">About e-waste</a><a href="#disposal">Safe disposal</a><a href="#recycling">Recycling process</a><a href="#reuse">Repair &amp; reuse</a><a href="#impact">Environmental impact</a>
+          </div>
+        </details>
+        <a href="#locator">Find a centre</a>
+        <details class="nav-menu">
+          <summary>Tools</summary>
+          <div class="menu-pop">
+            <a href="#calculator">Search a device</a><a href="#quiz">Quick quiz</a><a href="#assistant">Ask the guide</a>
+          </div>
+        </details>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-action" href="#disposal">Find the right next step <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-tag">India's electronics, in a better loop</p>
+          <h1 id="hero-title">Give your electronics <em>a second life.</em></h1>
+          <p class="hero-deck">A broken phone isn't the end of its story. Learn what to repair, where to return e-waste, and how useful materials can move back into circulation.</p>
+          <div class="hero-actions">
+            <a class="button-lime" href="#disposal">Choose a safe next step <span aria-hidden="true">→</span></a>
+            <a class="button-outline" href="#about">Understand e-waste</a>
+          </div>
+          <p class="hero-note">Practical guidance shaped around India's E-Waste Management Rules, 2022.</p>
+        </div>
+        <div class="hero-art" aria-label="Illustration of an old phone becoming reusable materials">
+          <span class="orbit-label label-top">REPAIR FIRST</span>
+          <span class="orbit-label label-bottom">RETURN RESPONSIBLY</span>
+          <svg class="hero-illustration" viewBox="0 0 460 400" role="img" aria-labelledby="hero-svg-title">
+            <title id="hero-svg-title">An old phone separates into reusable parts and raw materials</title>
+            <path d="M52 248c12 67 83 105 165 103 83-2 158-42 183-111" fill="none" stroke="#d9ff5b" stroke-width="2" stroke-dasharray="5 8"/>
+            <path d="M377 226l25 15-27 12" fill="none" stroke="#d9ff5b" stroke-width="2"/>
+            <circle cx="229" cy="199" r="127" fill="#0b382a" stroke="#ffffff45"/>
+            <circle cx="229" cy="199" r="102" fill="none" stroke="#ffffff27" stroke-width="1"/>
+            <g transform="rotate(-8 226 198)">
+              <rect x="177" y="106" width="100" height="180" rx="14" fill="#d9ff5b"/>
+              <rect x="183" y="119" width="88" height="148" rx="5" fill="#143d2f"/>
+              <circle cx="227" cy="277" r="4" fill="#135a41"/>
+              <path d="M195 144h65v3h-65zm0 10h49v3h-49z" fill="#a5ce8b"/>
+              <rect x="195" y="181" width="64" height="48" rx="4" fill="#226348"/>
+              <path d="M203 219v-13l9-10 8 8 8-11 13 26z" fill="#d9ff5b"/>
+              <circle cx="242" cy="193" r="4" fill="#d9ff5b"/>
+            </g>
+            <g>
+              <circle cx="351" cy="112" r="35" fill="#e1f0e5"/>
+              <path d="M341 114h20m-10-10v20" stroke="#135a41" stroke-width="3" stroke-linecap="round"/>
+              <text x="351" y="160" fill="#e6f4ea" font-size="11" font-weight="700" text-anchor="middle">REPAIR</text>
+              <circle cx="111" cy="120" r="31" fill="#d9ff5b"/>
+              <path d="m99 120 8 8 16-17" fill="none" stroke="#135a41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="111" y="165" fill="#e6f4ea" font-size="11" font-weight="700" text-anchor="middle">REUSE</text>
+              <circle cx="331" cy="288" r="28" fill="#b5d4bd"/>
+              <path d="M319 288h24m-12-12 12 12-12 12" fill="none" stroke="#135a41" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="331" y="332" fill="#e6f4ea" font-size="11" font-weight="700" text-anchor="middle">RECYCLE</text>
+            </g>
+            <g fill="#d9ff5b">
+              <circle cx="90" cy="220" r="4"/><circle cx="363" cy="188" r="3"/><circle cx="146" cy="320" r="3"/><circle cx="297" cy="66" r="3"/>
+            </g>
+          </svg>
+          <span class="hero-caption">One device. Many possible next lives.</span>
+        </div>
+      </div>
+    </section>
+    <div class="route-strip">
+      <div class="wrap">
+        <span class="route-title">The circular route</span>
+        <div class="route-steps" aria-label="A circular route for electronics">
+          <span><b>Use</b> well</span><span class="route-arrow" aria-hidden="true">→</span><span><b>Repair</b> if possible</span><span class="route-arrow" aria-hidden="true">→</span><span><b>Pass on</b> safely</span><span class="route-arrow" aria-hidden="true">→</span><span><b>Recycle</b> formally</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="search-section" aria-label="Search this guide">
+      <div class="wrap">
+        <form class="search-bar" id="site-search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <label class="skip-link" for="search-query">Search topics</label>
+          <input id="search-query" type="search" placeholder="Search a device or topic: phone, fridge, battery…" autocomplete="off">
+          <button type="submit">Search guide</button>
+        </form>
+        <div class="search-results" id="search-results" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-labelledby="stats-title">
+      <div class="wrap">
+        <div class="stats-intro">
+          <h2 id="stats-title">The scale is real.<br>The next step is local.</h2>
+          <p>India's reported e-waste is growing. Extending product life and using registered formal channels helps keep hazardous parts out of mixed waste.</p>
+        </div>
+        <div class="stat-line">
+          <div class="stat-item">
+            <span class="stat-number">1.60M</span>
+            <span class="stat-caption">tonnes of e-waste generated in India in 2021–22</span>
+            <span class="stat-source">CPCB reported data · <a href="https://eprewaste.cpcb.gov.in/" target="_blank" rel="noreferrer">view E-Waste Management System ↗</a></span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">106</span>
+            <span class="stat-caption">equipment categories listed in Schedule I of the 2022 Rules</span>
+            <span class="stat-source">E-Waste (Management) Rules, 2022</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1 Apr</span>
+            <span class="stat-caption">2023: the E-Waste (Management) Rules, 2022 came into force</span>
+            <span class="stat-source"><a href="https://eprewaste.cpcb.gov.in/" target="_blank" rel="noreferrer">CPCB rules &amp; guidance ↗</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="section-label">Start with the basics</p>
+          <div class="section-heading">
+            <h2>So, what counts as e-waste?</h2>
+            <p>Electrical and electronic equipment that has been discarded — from everyday devices to the parts that power them.</p>
+          </div>
+          <div class="definition">
+            <blockquote>Not everything with a plug is ready for the bin.</blockquote>
+            <p>When equipment stops being useful to its owner, it may become e-waste. A working device can still be repaired, sold or donated; a device that cannot be reused should go to an authorised channel.</p>
+          </div>
+        </div>
+        <div>
+          <p class="section-label">Common examples</p>
+          <div class="type-list">
+            <div class="type-item"><strong>Computing &amp; office</strong><p>Laptops, desktops, printers, keyboards and networking equipment.</p></div>
+            <div class="type-item"><strong>Phones &amp; personal tech</strong><p>Mobile phones, tablets, chargers, headphones and wearables.</p></div>
+            <div class="type-item"><strong>Large appliances</strong><p>Refrigerators, washing machines, air conditioners and televisions.</p></div>
+            <div class="type-item"><strong>Small appliances</strong><p>Microwaves, mixers, electric tools and personal-care devices.</p></div>
+          </div>
+          <div class="callout"><p><strong>Why does it happen?</strong> Short product lifetimes, damage, outdated software, changing needs and limited repair access can all make usable electronics go unused. A repair or a second owner can often delay disposal.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section disposal" id="disposal">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-label">When it's time to let go</p>
+          <h2>Keep e-waste out of everyday bins.</h2>
+          <p>In India, hand over covered e-waste to a producer, refurbisher or recycler registered under the E-Waste (Management) Rules, 2022. Check current registration before you drop anything off.</p>
+        </div>
+        <div class="disposal-flow">
+          <article class="dispose-step"><span class="step-mark">1</span><h3>Try repair or reuse</h3><p>Check whether the device can be fixed, passed on, donated or refurbished while it remains safe to use.</p></article>
+          <article class="dispose-step"><span class="step-mark">2</span><h3>Back up &amp; wipe</h3><p>Save what you need, sign out, remove SIM and memory cards, then factory-reset personal devices.</p></article>
+          <article class="dispose-step"><span class="step-mark">3</span><h3>Separate with care</h3><p>Keep e-waste apart from household rubbish. Do not dismantle devices or remove built-in batteries yourself.</p></article>
+          <article class="dispose-step"><span class="step-mark">4</span><h3>Return to a registered channel</h3><p>Use a registered producer take-back, refurbisher or recycler. Ask about collection and accepted equipment.</p></article>
+        </div>
+        <p class="warning-line"><strong>Damaged or swollen battery?</strong> Do not charge, puncture or put it in household waste. Keep it away from heat and contact an authorised collection point for safe handling instructions.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="recycling">
+      <div class="wrap recycle-layout">
+        <div>
+          <p class="section-label">Inside a formal recycling chain</p>
+          <div class="section-heading">
+            <h2>A careful process, not a magic bin.</h2>
+            <p>Registered facilities use controlled steps to recover useful materials and manage hazardous fractions. The exact process depends on the equipment and facility.</p>
+          </div>
+          <div class="process-list">
+            <div class="process-row"><span>01</span><div><h3>Collection &amp; verification</h3><p>Equipment enters an authorised channel and is sorted by type and condition.</p></div></div>
+            <div class="process-row"><span>02</span><div><h3>Secure data handling</h3><p>Devices that store data are handled with appropriate data-security procedures.</p></div></div>
+            <div class="process-row"><span>03</span><div><h3>Safe dismantling</h3><p>Components and hazardous parts are separated using trained processes and controls.</p></div></div>
+            <div class="process-row"><span>04</span><div><h3>Material recovery</h3><p>Recoverable metals, plastics and glass are sorted for further processing.</p></div></div>
+            <div class="process-row"><span>05</span><div><h3>Responsible residue management</h3><p>Non-recoverable and hazardous fractions are sent for compliant treatment or disposal.</p></div></div>
+          </div>
+          <p class="fine-print">Illustrative overview only. Actual processes vary by equipment and registered facility.</p>
+        </div>
+        <div class="recycle-art">
+          <svg viewBox="0 0 490 410" role="img" aria-labelledby="process-title">
+            <title id="process-title">Illustration showing collection, separation and recovery of electronic materials</title>
+            <rect x="22" y="22" width="446" height="366" fill="#f7faf6" stroke="#b5caba"/>
+            <path d="M105 115h267M105 205h267M105 295h267" stroke="#a8bcae" stroke-width="2" stroke-dasharray="5 6"/>
+            <path d="M370 104l12 11-12 11M370 194l12 11-12 11M370 284l12 11-12 11" fill="none" stroke="#135a41" stroke-width="2"/>
+            <g>
+              <circle cx="72" cy="115" r="23" fill="#135a41"/><text x="72" y="120" fill="white" font-size="13" font-weight="700" text-anchor="middle">1</text>
+              <rect x="119" y="82" width="54" height="66" rx="5" fill="#1c2923"/><rect x="124" y="87" width="44" height="49" fill="#d9ff5b"/><circle cx="146" cy="142" r="2" fill="#fff"/>
+              <text x="192" y="110" fill="#1c2923" font-size="15" font-weight="700">COLLECT</text><text x="192" y="130" fill="#56665d" font-size="11">Authorised take-back</text>
+            </g>
+            <g>
+              <circle cx="72" cy="205" r="23" fill="#135a41"/><text x="72" y="210" fill="white" font-size="13" font-weight="700" text-anchor="middle">2</text>
+              <path d="m125 180 19-9 19 9v35l-19 10-19-10z" fill="#b6d2bd" stroke="#135a41" stroke-width="2"/>
+              <path d="m144 171 1 54m-20-45 38 19m-38 0 38-19" stroke="#135a41" stroke-width="1.5"/>
+              <text x="192" y="200" fill="#1c2923" font-size="15" font-weight="700">SEPARATE</text><text x="192" y="220" fill="#56665d" font-size="11">Components &amp; hazards</text>
+            </g>
+            <g>
+              <circle cx="72" cy="295" r="23" fill="#135a41"/><text x="72" y="300" fill="white" font-size="13" font-weight="700" text-anchor="middle">3</text>
+              <path d="M126 309h45l-6-34h-33z" fill="#d9ff5b" stroke="#135a41" stroke-width="2"/>
+              <path d="M133 268h31m-24-9h17" stroke="#135a41" stroke-width="3" stroke-linecap="round"/>
+              <text x="192" y="290" fill="#1c2923" font-size="15" font-weight="700">RECOVER</text><text x="192" y="310" fill="#56665d" font-size="11">Materials for processing</text>
+            </g>
+            <text x="42" y="359" fill="#56665d" font-size="10" letter-spacing="1.1">A SIMPLIFIED MATERIALS ROUTE</text>
+            <circle cx="412" cy="115" r="11" fill="#d9ff5b" stroke="#135a41"/><circle cx="412" cy="205" r="11" fill="#9dc8aa" stroke="#135a41"/><circle cx="412" cy="295" r="11" fill="#fff" stroke="#135a41" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section reuse-section" id="reuse">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-label">The most useful device is the one still in use</p>
+          <h2>Before recycling, see if it can serve again.</h2>
+          <p>Extending a device's useful life can avoid premature replacement. Choose a safe option that fits its condition.</p>
+        </div>
+        <div class="reuse-columns">
+          <article class="reuse-column"><span class="large-letter" aria-hidden="true">01</span><h3>Repair what you can</h3><p>Ask a qualified repairer for an estimate. A battery, screen or software fix may be enough. Use parts and service providers you trust.</p><a href="#disposal">Read safe hand-over steps →</a></article>
+          <article class="reuse-column"><span class="large-letter" aria-hidden="true">02</span><h3>Pass on working tech</h3><p>Offer usable devices to a family member, community group or reputable donation programme. Clear your accounts and personal data first.</p><a href="#contact">Share a reuse idea →</a></article>
+          <article class="reuse-column"><span class="large-letter" aria-hidden="true">03</span><h3>Choose refurbishment</h3><p>A refurbisher can inspect, repair and prepare equipment for another user. Confirm the provider is registered where the Rules require it.</p><a href="#locator">Look for a local option →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="impact">
+      <div class="wrap impact-band">
+        <div class="impact-graphic">
+          <svg viewBox="0 0 180 180" role="img" aria-labelledby="impact-title">
+            <title id="impact-title">A leaf protected by a circular electronics pathway</title>
+            <path d="M90 24c-40 12-62 43-58 77 3 28 24 48 53 48 33 0 60-25 60-61 0-27-19-51-55-64Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M54 126c15-28 37-48 73-64M79 99l-3-24m24 7 20 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="m133 32 12 3-5 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="section-label">Why the route matters</p>
+          <div class="section-heading">
+            <h2>Improper disposal can move harm beyond the device.</h2>
+            <p>Electronics contain a mix of valuable materials and components that need controlled handling. Informal burning, crude dismantling or dumping can expose people and the environment to hazardous substances.</p>
+          </div>
+          <div class="impact-facts">
+            <article class="impact-fact"><h3>Soil &amp; water</h3><p>Uncontrolled dumping can release contaminants into nearby soil and water, affecting local ecosystems.</p></article>
+            <article class="impact-fact"><h3>Air &amp; health</h3><p>Burning wires or circuit boards can create harmful smoke and expose workers and nearby communities.</p></article>
+            <article class="impact-fact"><h3>Lost resources</h3><p>Discarding electronics in mixed waste also loses materials that could be recovered through formal recycling.</p></article>
+          </div>
+          <p class="impact-caveat">Impacts depend on the material, exposure and handling method. Formal collection and controlled processing reduce avoidable risks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section locator" id="locator">
+      <div class="wrap tool-layout">
+        <div>
+          <p class="section-label">Take action near you</p>
+          <div class="section-heading">
+            <h2>Find a return point.</h2>
+            <p>Search your area for e-waste collection or recycling options. Confirm accepted items and the provider's current CPCB registration before you visit.</p>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <form id="locator-form">
+            <label class="field-label" for="location">City, PIN code or neighbourhood</label>
+            <div class="input-row">
+              <input id="location" name="location" type="search" placeholder="e.g. Pune, 411001" required>
+              <button class="button-dark" type="submit">Search nearby ↗</button>
+            </div>
+          </form>
+          <div class="tool-output" id="locator-output" role="status" aria-live="polite" hidden></div>
+          <p class="tool-note">This opens a live map search, not a verified directory. E-Cycle India does not have a live centre database. Use the CPCB portal to check registration details.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section calculator" id="calculator">
+      <div class="wrap tool-layout">
+        <div>
+          <p class="section-label">Search the device guide</p>
+          <div class="section-heading">
+            <h2>Look up an electronic item.</h2>
+            <p>Search common electronics for typical components, safe reuse ideas and India-aware disposal steps. Add its age and condition for a practical next-step suggestion.</p>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <form class="calc-form" id="calculator-form">
+            <div>
+              <label class="field-label" for="device-query">Device or product</label>
+              <input id="device-query" name="device" type="search" list="device-suggestions" placeholder="Try phone, fridge, printer…" autocomplete="off" required>
+              <datalist id="device-suggestions"></datalist>
+            </div>
+            <div>
+              <label class="field-label" for="device-age">Years in use</label>
+              <input id="device-age" name="age" type="number" min="0" max="100" step="0.5" value="3" required>
+            </div>
+            <div>
+              <label class="field-label" for="device-condition">Condition</label>
+              <select id="device-condition" name="condition">
+                <option value="working">Still working safely</option>
+                <option value="repair">Needs repair</option>
+                <option value="unsafe">Unsafe or battery damaged</option>
+              </select>
+            </div>
+            <button class="button-lime" type="submit">Find guidance</button>
+          </form>
+          <div class="tool-output" id="calculator-output" role="status" aria-live="polite" hidden></div>
+          <p class="tool-note">Category-level guidance, not a model teardown. The local guide covers <span id="device-guide-coverage"></span> common device types; unlisted items offer a Google web-search link. There is no universal lifespan or reusable-parts percentage: model, condition and testing matter. Verify the exact model and authorised channel before acting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section quiz-section" id="quiz">
+      <div class="wrap quiz-layout">
+        <div>
+          <p class="section-label">A two-minute check-in</p>
+          <div class="section-heading">
+            <h2>Know your e-waste next steps?</h2>
+            <p>Try four quick questions. Learn the answer as you go — no sign-up and no stored scores.</p>
+          </div>
+        </div>
+        <div class="quiz-box" aria-live="polite">
+          <div class="quiz-meta"><span id="quiz-progress">Question 1 of 4</span><span id="quiz-score">Score: 0</span></div>
+          <h3 class="quiz-question" id="quiz-question"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="quiz-feedback" id="quiz-feedback"></p>
+          <div class="quiz-controls"><span id="quiz-result" aria-live="polite"></span><button class="button-dark" id="quiz-next" type="button" disabled>Next question →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section assistant" id="assistant">
+      <div class="wrap tool-layout">
+        <div>
+          <p class="section-label">Ask the E-Cycle guide</p>
+          <div class="section-heading">
+            <h2>Good questions, grounded answers.</h2>
+            <p>Ask about repair, data, batteries or recycling. This project demo uses a small set of curated answers — it is not connected to a live AI service.</p>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <form id="assistant-form">
+            <label class="field-label" for="assistant-question">What would you like to know?</label>
+            <div class="input-row">
+              <input id="assistant-question" type="search" placeholder="e.g. How do I prepare my phone?" required>
+              <button class="button-dark" type="submit">Ask guide</button>
+            </div>
+          </form>
+          <div class="assistant-prompts" aria-label="Suggested questions">
+            <button type="button" data-question="How do I prepare my phone for recycling?">Prepare my phone</button>
+            <button type="button" data-question="What should I do with a swollen battery?">Swollen battery</button>
+            <button type="button" data-question="Where can I recycle my laptop?">Recycle a laptop</button>
+          </div>
+          <div class="tool-output" id="assistant-output" role="status" aria-live="polite" hidden></div>
+          <p class="tool-note">For emergencies, hazardous material handling or official guidance, contact the relevant authority or a registered facility.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact">
+      <div class="wrap contact-layout">
+        <div>
+          <p class="section-label">Make the guide better</p>
+          <div class="section-heading">
+            <h2>Questions or feedback?</h2>
+            <p>Share a correction, suggest a topic or tell us what would make responsible disposal easier in your community.</p>
+          </div>
+          <div class="contact-meta">For official rules, registration and regulatory updates, please refer to <a href="https://eprewaste.cpcb.gov.in/" target="_blank" rel="noreferrer">CPCB E-Waste Management System ↗</a>.</div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-field"><label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" required></div>
+          <div class="form-field"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-field full"><label for="contact-topic">Topic</label><select id="contact-topic" name="topic"><option>Feedback</option><option>Suggest a correction</option><option>Ask a question</option><option>Share a community idea</option></select></div>
+          <div class="form-field full"><label for="contact-message">Your message</label><textarea id="contact-message" name="message" minlength="10" required></textarea></div>
+          <button class="button-dark" type="submit">Check my message</button>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite">Demo form only: nothing is sent or saved. A server or email service must be connected to receive messages.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12.1 3.1c-4.3 1.2-7.3 5.2-6.8 9.5.4 3.4 3.2 5.8 6.5 5.8 4 0 6.5-3.1 6.5-7.3 0-3.2-2-6.3-6.2-8Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 15.8c1.8-3.2 4.4-5.8 8.2-7.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span class="brand-name" style="color:white">E-Cycle India<span>Give Your Electronics a Second Life</span></span>
+          </a>
+          <p class="footer-summary">A college project sharing practical e-waste information for India. Make the next step repair, reuse or a responsible return.</p>
+        </div>
+        <div><h2>Explore</h2><div class="footer-links"><a href="#about">About e-waste</a><a href="#disposal">Safe disposal</a><a href="#recycling">Recycling</a><a href="#reuse">Repair &amp; reuse</a><a href="#impact">Environmental impact</a></div></div>
+        <div><h2>Tools &amp; sources</h2><div class="footer-links"><a href="#locator">Centre locator</a><a href="#calculator">Search a device</a><a href="#quiz">Quiz</a><a href="#assistant">AI assistant demo</a><a href="https://eprewaste.cpcb.gov.in/" target="_blank" rel="noreferrer">CPCB e-waste portal ↗</a></div></div>
+      </div>
+      <div class="footer-bottom">
+        <span>Educational project · Verify current requirements with CPCB before acting.</span>
+        <a class="back-top" href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const nav = document.querySelector("#primary-nav");
+      const menuToggle = document.querySelector(".menu-toggle");
+      menuToggle.addEventListener("click", () => {
+        const open = menuToggle.getAttribute("aria-expanded") !== "true";
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        nav.classList.toggle("open", open);
+      });
+      nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+      }));
+
+      const deviceCatalog = [
+        {
+          name: "Mobile phone",
+          aliases: ["phone", "mobile", "smartphone", "cell phone", "iphone", "android phone"],
+          dataBearing: true,
+          components: [
+            ["Screen and touch assembly", "A tested replacement screen may repair another compatible phone; intact screens can be used as service parts."],
+            ["Battery", "A healthy, tested battery may be a compatible repair part; damaged or swollen batteries need an authorised battery channel."],
+            ["Cameras, speakers and buttons", "Working modules can be tested and reused by a trained repairer for the same compatible model."],
+            ["Circuit board and frame", "The board and frame are model-specific; a recycler can separate suitable metals and other material fractions."]
+          ],
+          safety: ["Do not remove a built-in battery yourself.", "Back up and erase personal data; sign out and remove SIM and memory cards."]
+        },
+        {
+          name: "Tablet",
+          aliases: ["tablet", "ipad", "e-reader", "kindle"],
+          dataBearing: true,
+          components: [
+            ["Display and touch layer", "A tested, compatible display can be a repair part; the bonded assembly is difficult to reuse if cracked."],
+            ["Battery", "A qualified repairer can assess a healthy battery for compatible reuse; damaged cells require careful collection."],
+            ["Cameras, speakers and buttons", "Working modules may be used as model-specific repair parts after testing."],
+            ["Main board and enclosure", "Potential service parts depend on the exact model; formal facilities recover material fractions."]
+          ],
+          safety: ["Do not pry open a glued device or puncture its battery.", "Erase your accounts and personal data before passing it on."]
+        },
+        {
+          name: "Laptop",
+          aliases: ["laptop", "notebook computer", "macbook", "chromebook"],
+          dataBearing: true,
+          components: [
+            ["Memory and storage", "Tested RAM or compatible storage may be reused in matching equipment; securely erase or destroy data-bearing drives before transfer."],
+            ["Display, keyboard and charger", "Working parts can repair compatible models; verify connector, voltage and model compatibility."],
+            ["Battery", "Only a healthy, tested compatible battery is a candidate for reuse; swollen or damaged packs need specialist handling."],
+            ["Main board, fans and casing", "A repairer can test service parts; a registered recycler handles material recovery from the rest."]
+          ],
+          safety: ["Back up and securely erase the drive; sign out of accounts.", "Do not open a swollen battery pack."]
+        },
+        {
+          name: "Desktop computer",
+          aliases: ["desktop", "desktop pc", "pc tower", "computer", "personal computer"],
+          dataBearing: true,
+          components: [
+            ["RAM and storage drive", "Tested, compatible modules may be reused in another computer; erase data on drives before reuse."],
+            ["Power supply, fans and cables", "A technician can test these parts; match ratings and connectors before installing."],
+            ["Processor and motherboard", "Potential reuse depends on socket, firmware and component condition; otherwise send to formal material recovery."],
+            ["Case and metal frame", "The enclosure can house a compatible rebuild; metal fractions can enter formal recycling."]
+          ],
+          safety: ["Erase or securely destroy data-bearing drives.", "Do not assume a power supply is safe to open; capacitors can retain charge."]
+        },
+        {
+          name: "Television",
+          aliases: ["tv", "television", "smart tv", "crt tv"],
+          dataBearing: false,
+          components: [
+            ["Display panel", "A working panel may be a repair part for the exact model; cracked or damaged panels need specialist processing."],
+            ["Power and control boards", "Tested boards may support repair of a compatible television."],
+            ["Speakers, stand and remote", "Working accessories and mechanical parts may be reused if compatible."],
+            ["Metals, plastics and glass", "A registered facility can separate recoverable material fractions; the mix varies by screen technology."]
+          ],
+          safety: ["Do not dismantle the TV at home; older CRT televisions can contain hazardous materials and high-voltage components."]
+        },
+        {
+          name: "Computer monitor",
+          aliases: ["monitor", "computer screen", "lcd monitor", "crt monitor"],
+          dataBearing: false,
+          components: [
+            ["LCD or LED panel", "A tested intact panel can be a model-specific repair part; damaged panels are not suitable for casual reuse."],
+            ["Power and control boards", "A technician can test boards for compatible repairs."],
+            ["Stand, cables and enclosure", "Working accessories can be reused with matching equipment."],
+            ["Glass and material fractions", "The display type affects processing; use an authorised e-waste channel."]
+          ],
+          safety: ["Do not open a monitor; CRT models and power components can retain hazardous voltages."]
+        },
+        {
+          name: "Refrigerator",
+          aliases: ["fridge", "refrigerator", "freezer", "deep freezer"],
+          dataBearing: false,
+          components: [
+            ["Compressor and fan", "A qualified technician can test parts for compatible repair or refurbishment."],
+            ["Shelves, drawers and door fittings", "Intact, clean accessories may be reused with the matching model."],
+            ["Steel, copper and wiring", "A registered facility can recover suitable material fractions."],
+            ["Refrigerant and insulation", "These require controlled handling; they are not household reuse materials."]
+          ],
+          safety: ["Do not cut refrigerant lines or dismantle the compressor.", "Arrange collection with a provider equipped to handle the appliance and refrigerant."]
+        },
+        {
+          name: "Washing machine",
+          aliases: ["washing machine", "washer", "front load washer", "top load washer"],
+          dataBearing: false,
+          components: [
+            ["Motor and pump", "A technician can test these as model-compatible repair parts."],
+            ["Drum and metal frame", "Intact parts may be reused for a compatible repair; metal can enter formal recovery."],
+            ["Control board and wiring", "Boards need testing and compatibility checks before reuse."],
+            ["Hoses and fittings", "Reusable only when sound, clean and compatible."]
+          ],
+          safety: ["Disconnect safely and do not dismantle electrical parts while connected.", "Use an authorised collection or take-back channel if repair is not practical."]
+        },
+        {
+          name: "Air conditioner",
+          aliases: ["air conditioner", "aircon", "ac unit", "split ac", "window ac"],
+          dataBearing: false,
+          components: [
+            ["Compressor and fan motors", "A qualified technician can test parts for compatible repair."],
+            ["Copper tubing and aluminium fins", "A registered facility can recover metal fractions after safe processing."],
+            ["Control board and remote", "Working parts may be reused with a matching model."],
+            ["Refrigerant", "Must be recovered by trained personnel with suitable equipment."]
+          ],
+          safety: ["Never vent refrigerant or cut cooling lines yourself.", "Arrange removal through a qualified technician or authorised collection channel."]
+        },
+        {
+          name: "Printer",
+          aliases: ["printer", "scanner", "copier", "multifunction printer", "inkjet", "laser printer"],
+          dataBearing: true,
+          components: [
+            ["Paper feed, rollers and trays", "Clean, tested parts may support repair of the same compatible model."],
+            ["Print head or imaging unit", "These are model-specific and should be tested before reuse."],
+            ["Power supply, motors and circuit board", "A repairer can assess compatible parts; formal recycling handles unsuitable components."],
+            ["Ink or toner consumables", "Use the manufacturer's return programme where available; do not mix leaking toner with household waste."]
+          ],
+          safety: ["Remove saved print jobs or network credentials if the printer stores them.", "Keep leaking toner or ink contained and follow the maker's handling guidance."]
+        },
+        {
+          name: "Router or modem",
+          aliases: ["router", "modem", "wifi router", "wi-fi router", "network switch"],
+          dataBearing: true,
+          components: [
+            ["Power adapter", "May be reused only when its voltage, current, polarity and connector match."],
+            ["Antennas and enclosure", "Can be reused if intact and compatible."],
+            ["Network board and ports", "A tested board may be a repair part; otherwise send through formal e-waste collection."]
+          ],
+          safety: ["Factory-reset it and remove saved network settings before passing it on.", "Do not use an unverified power adapter."]
+        },
+        {
+          name: "Battery pack",
+          aliases: ["battery", "battery pack", "lithium battery", "phone battery", "laptop battery", "ebike battery", "e-bike battery", "scooter battery", "inverter battery", "ups battery"],
+          dataBearing: false,
+          regulation: "battery",
+          components: [
+            ["Battery cells", "Not a general-purpose reuse item; only qualified specialists should test and repurpose cells."],
+            ["Battery management electronics", "May be reused only after specialist testing for the exact pack and chemistry."],
+            ["Case, terminals and wiring", "A technician may reuse intact parts; damaged or contaminated parts need controlled handling."]
+          ],
+          safety: ["If swollen, hot, leaking or physically damaged, stop using and charging it. Do not puncture, crush or dismantle it.", "Contact an authorised battery collection point for safe handling and transport instructions."]
+        },
+        {
+          name: "Charger or power adapter",
+          aliases: ["charger", "phone charger", "power adapter", "adapter", "charging cable", "usb cable"],
+          dataBearing: false,
+          components: [
+            ["Cable and connector", "Reuse only if undamaged and designed for the required device and power level."],
+            ["Power conversion electronics", "A qualified repairer can assess a unit; do not open a mains adapter yourself."],
+            ["Copper and electronic board", "A formal recycler can handle material recovery from unusable chargers."]
+          ],
+          safety: ["Stop using a frayed, hot, buzzing or damaged charger.", "Never substitute a charger based on connector fit alone; check the device's electrical requirements."]
+        },
+        {
+          name: "Headphones or earbuds",
+          aliases: ["headphones", "earphones", "earbuds", "wireless earbuds", "airpods", "bluetooth headset"],
+          dataBearing: false,
+          components: [
+            ["Cable, cushions and case", "Intact parts may be reused or replaced for a compatible model."],
+            ["Drivers, microphone and controls", "A repairer can test these model-specific parts."],
+            ["Small built-in battery", "Needs appropriate battery handling; do not puncture a sealed earbud."]
+          ],
+          safety: ["Do not pry open sealed earbuds or their batteries.", "Ask a registered collection point whether it accepts small accessories and batteries."]
+        },
+        {
+          name: "Microwave oven",
+          aliases: ["microwave", "microwave oven", "oven"],
+          dataBearing: false,
+          components: [
+            ["Turntable and tray", "Clean, intact parts may be reused with a compatible model."],
+            ["Door, handle and casing", "A technician can inspect mechanical parts for safe repair."],
+            ["Motor and control board", "Reuse requires trained testing and model compatibility."],
+            ["Metals and wiring", "A registered recycler can manage material recovery."]
+          ],
+          safety: ["Do not open the appliance: high-voltage capacitors can remain dangerous even after unplugging."]
+        },
+        {
+          name: "Digital camera",
+          aliases: ["camera", "digital camera", "dslr", "mirrorless camera", "camcorder", "action camera"],
+          dataBearing: true,
+          components: [
+            ["Lens and optical assembly", "May be reused if undamaged and compatible with the camera mount."],
+            ["Battery and charger", "Reuse only if healthy, correctly matched and undamaged."],
+            ["Display, buttons and controls", "A repairer can test compatible donor parts."],
+            ["Image sensor and circuit board", "Specialist repair may be possible; otherwise use formal e-waste processing."]
+          ],
+          safety: ["Back up and erase stored images; remove memory cards.", "Do not dismantle lithium batteries or flash capacitors."]
+        },
+        {
+          name: "Ceiling or table fan",
+          aliases: ["fan", "ceiling fan", "table fan", "exhaust fan"],
+          dataBearing: false,
+          components: [
+            ["Motor and capacitor", "A qualified electrician can inspect and test parts for safe repair."],
+            ["Blades, grille and mounting hardware", "Intact, compatible parts may be reused."],
+            ["Copper wiring and metal body", "A registered recycler can recover material fractions when the fan is beyond repair."]
+          ],
+          safety: ["Isolate the power supply before any service; use a qualified electrician for electrical repairs."]
+        },
+        {
+          name: "UPS or inverter",
+          aliases: ["ups", "uninterruptible power supply", "inverter", "home inverter"],
+          dataBearing: false,
+          components: [
+            ["Battery", "Battery chemistry varies; use the collection route specified for that battery type."],
+            ["Power electronics and cooling fan", "A trained technician can test compatible parts."],
+            ["Metal case, wiring and transformer", "May enter formal material recovery when the equipment is retired."]
+          ],
+          safety: ["Do not open the unit or handle battery terminals without training.", "Follow the battery maker's collection guidance; do not put batteries in mixed waste."]
+        },
+        {
+          name: "Game console",
+          aliases: ["game console", "gaming console", "playstation", "xbox", "nintendo switch", "video game console"],
+          dataBearing: true,
+          components: [
+            ["Controller and cables", "Working accessories may be reused with compatible systems."],
+            ["Storage and main board", "A repairer can assess model-specific reuse; erase user accounts and saved data."],
+            ["Fan, casing and power supply", "Can be inspected for compatible repairs; a formal recycler handles unsuitable parts."]
+          ],
+          safety: ["Sign out of accounts and factory-reset before donation or resale.", "Do not dismantle the power supply or any built-in battery."]
+        },
+        {
+          name: "Keyboard or mouse",
+          aliases: ["keyboard", "mouse", "computer mouse", "computer keyboard", "webcam", "computer accessory"],
+          dataBearing: false,
+          components: [
+            ["Keys, switches and wheel", "Clean, working parts can repair compatible models; check the exact part and connector."],
+            ["Cable, receiver and battery", "Use an intact cable or receiver only with compatible equipment; remove replaceable batteries for the appropriate collection route."],
+            ["Circuit board and casing", "A repairer may test the board; formal e-waste collection handles parts unsuitable for reuse."]
+          ],
+          safety: ["Remove any batteries and follow their separate collection guidance.", "Do not put electronic accessories in mixed household waste."]
+        },
+        {
+          name: "LED or CFL light",
+          aliases: ["led bulb", "led lamp", "light bulb", "cfl", "fluorescent lamp", "tube light", "compact fluorescent"],
+          dataBearing: false,
+          components: [
+            ["Lamp housing and fitting", "Reuse only if intact, compatible and safe; do not use cracked or exposed electrical parts."],
+            ["LED driver or control board", "A qualified repairer can assess some serviceable lamps; many sealed units are not designed for repair."],
+            ["Glass, metals and electronic parts", "Use an authorised collection point that accepts this lamp type; processing differs for LED and fluorescent lamps."]
+          ],
+          safety: ["Do not break or dismantle a lamp. Fluorescent/CFL lamps may contain mercury; if one breaks, follow local authority cleanup instructions."]
+        },
+        {
+          name: "Solar photovoltaic panel",
+          aliases: ["solar panel", "solar pv panel", "photovoltaic panel", "solar module"],
+          dataBearing: false,
+          components: [
+            ["Glass laminate and photovoltaic cells", "A specialist can test output and suitability for continued use; damaged modules need controlled handling."],
+            ["Aluminium frame and junction box", "A trained installer can inspect serviceable hardware; formal processing may recover material fractions."],
+            ["Cables and connectors", "Reuse only when intact, correctly rated and compatible with the system."]
+          ],
+          safety: ["Panels can generate electricity in daylight. Do not disconnect or dismantle them yourself.", "Use a qualified solar installer and check current CPCB guidance for end-of-life panels."]
+        },
+        {
+          name: "Mixer or small kitchen appliance",
+          aliases: ["mixer", "mixer grinder", "grinder", "electric kettle", "toaster", "blender", "food processor"],
+          dataBearing: false,
+          components: [
+            ["Motor and drive assembly", "A qualified repairer can test the motor and compatible replacement parts."],
+            ["Jug, jar, lid and fittings", "Intact, clean parts may be reused with the matching model."],
+            ["Power cord, switch and control board", "Electrical repairs should be assessed by a trained person; compatible parts may extend service life."],
+            ["Metal and plastic housing", "A registered collection channel can route unusable appliances for material recovery."]
+          ],
+          safety: ["Unplug before cleaning; do not open a mains appliance unless qualified.", "If the cord is frayed, the unit overheats or smells burnt, stop using it and seek repair."]
+        },
+        {
+          name: "Solar inverter",
+          aliases: ["solar inverter", "inverter for solar", "solar power inverter"],
+          dataBearing: false,
+          components: [
+            ["Power conversion board", "Only a qualified service provider can assess a compatible repair or reuse."],
+            ["Cooling fan and enclosure", "Intact parts may be reused after inspection."],
+            ["Wiring and metal fractions", "A registered facility can recover appropriate materials."]
+          ],
+          safety: ["Solar equipment may remain energised in daylight; do not open or disconnect it yourself.", "Use a qualified installer or authorised collection channel."]
+        }
+      ];
+      function findDevice(query) {
+        const normalized = query.trim().toLocaleLowerCase("en-IN").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+        if (!normalized) return null;
+        const exact = deviceCatalog.find((device) => device.aliases.some((alias) => alias === normalized));
+        if (exact) return exact;
+        return deviceCatalog.find((device) => device.aliases.some((alias) => {
+          const normalizedAlias = alias.toLocaleLowerCase("en-IN");
+          return normalized.includes(normalizedAlias) || normalizedAlias.includes(normalized);
+        })) || null;
+      }
+      const deviceQuery = document.querySelector("#device-query");
+      const deviceSuggestions = document.querySelector("#device-suggestions");
+      deviceCatalog.forEach((device) => {
+        const option = document.createElement("option");
+        option.value = device.name;
+        deviceSuggestions.append(option);
+      });
+      document.querySelector("#device-guide-coverage").textContent = String(deviceCatalog.length);
+
+      const searchSections = [
+        { id: "about", title: "About e-waste", text: "definition types examples causes electronics phones appliances equipment" },
+        { id: "disposal", title: "Safe disposal", text: "dispose hand over registered recycler battery data wipe household bin" },
+        { id: "recycling", title: "Recycling process", text: "collection dismantle separate material recovery recycling" },
+        { id: "reuse", title: "Repair and reuse", text: "repair donate refurbish pass on second life" },
+        { id: "impact", title: "Environmental impact", text: "soil water air health hazards burning dumping" },
+        { id: "locator", title: "Find a recycling centre", text: "location city pin code collection point recycler centre" },
+        { id: "calculator", title: "E-waste item guide", text: "calculator phone laptop battery appliance quantity checklist" },
+        { id: "quiz", title: "E-waste quiz", text: "quiz test learn questions rules" },
+        { id: "assistant", title: "Ask the guide", text: "assistant ai ask question data battery recycling" },
+        { id: "contact", title: "Contact and feedback", text: "contact feedback correction message" }
+      ];
+      const searchForm = document.querySelector("#site-search");
+      const searchInput = document.querySelector("#search-query");
+      const searchResults = document.querySelector("#search-results");
+      function addDeviceSearchResult(query, list) {
+        const device = findDevice(query);
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = "#calculator";
+        link.textContent = device
+          ? `Open the ${device.name} component and reuse guide →`
+          : `Search device information for “${query}” →`;
+        link.addEventListener("click", () => {
+          deviceQuery.value = query;
+          document.querySelector("#calculator-form").requestSubmit();
+        });
+        item.append(link);
+        list.append(item);
+      }
+      searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = searchInput.value.trim().toLocaleLowerCase("en-IN");
+        searchResults.replaceChildren();
+        searchResults.hidden = false;
+        if (!query) {
+          searchResults.textContent = "Enter a topic to search this guide.";
+          return;
+        }
+        const matches = searchSections.filter((section) => (section.title + " " + section.text).toLocaleLowerCase("en-IN").includes(query));
+        const message = document.createElement("p");
+        message.textContent = matches.length ? `Topics matching “${searchInput.value.trim()}”` : `No local topic matches “${searchInput.value.trim()}”. Search the device guide or the web.`;
+        searchResults.append(message);
+        const list = document.createElement("ul");
+        matches.forEach((section) => {
+          if (section.id === "calculator") return;
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = `#${section.id}`;
+          link.textContent = `${section.title} →`;
+          item.append(link);
+          list.append(item);
+        });
+        addDeviceSearchResult(searchInput.value.trim(), list);
+        searchResults.append(list);
+      });
+
+      const locatorForm = document.querySelector("#locator-form");
+      const locationInput = document.querySelector("#location");
+      const locatorOutput = document.querySelector("#locator-output");
+      locatorForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!locationInput.reportValidity()) return;
+        const place = locationInput.value.trim();
+        if (!place) return;
+        const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(`authorised e-waste recycler collection centre ${place}`)}`;
+        const p = document.createElement("p");
+        p.append("Search for e-waste collection options near ");
+        const strong = document.createElement("strong");
+        strong.textContent = place;
+        p.append(strong, ". This map result is not an authorisation check.");
+        const p2 = document.createElement("p");
+        const mapLink = document.createElement("a");
+        mapLink.href = mapsUrl;
+        mapLink.target = "_blank";
+        mapLink.rel = "noreferrer";
+        mapLink.textContent = "Open map search ↗";
+        const cpcbLink = document.createElement("a");
+        cpcbLink.href = "https://eprewaste.cpcb.gov.in/";
+        cpcbLink.target = "_blank";
+        cpcbLink.rel = "noreferrer";
+        cpcbLink.textContent = "Check CPCB resources ↗";
+        p2.append(mapLink, " · ", cpcbLink);
+        locatorOutput.replaceChildren(p, p2);
+        locatorOutput.hidden = false;
+      });
+
+      document.querySelector("#calculator-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!deviceQuery.reportValidity()) return;
+        const ageInput = document.querySelector("#device-age");
+        if (!ageInput.reportValidity()) return;
+        const age = Number(ageInput.value);
+        if (!Number.isFinite(age) || age < 0 || age > 100) return;
+        const condition = document.querySelector("#device-condition").value;
+        const query = deviceQuery.value.trim();
+        const guide = findDevice(query);
+        const output = document.querySelector("#calculator-output");
+        const result = document.createElement("div");
+        result.className = "device-result";
+        const heading = document.createElement("h3");
+        const intro = document.createElement("p");
+        intro.className = "result-intro";
+        const ageText = `${age} year${age === 1 ? "" : "s"} in use`;
+        const guidance = document.createElement("p");
+        guidance.className = `condition-guidance${condition === "unsafe" ? " unsafe" : ""}`;
+        const sources = document.createElement("div");
+        sources.className = "source-links";
+        const webSearch = document.createElement("a");
+        webSearch.href = `https://www.google.com/search?q=${encodeURIComponent(`${query} components repair reuse recycling India`)}`;
+        webSearch.target = "_blank";
+        webSearch.rel = "noreferrer";
+        webSearch.textContent = "Search the web for model-specific details ↗";
+        const cpcb = document.createElement("a");
+        cpcb.href = guide?.regulation === "battery"
+          ? "https://eprbattery.cpcb.gov.in/"
+          : "https://eprewaste.cpcb.gov.in/";
+        cpcb.target = "_blank";
+        cpcb.rel = "noreferrer";
+        cpcb.textContent = guide?.regulation === "battery"
+          ? "CPCB Battery Waste Management System ↗"
+          : "CPCB E-Waste Management System ↗";
+        sources.append(webSearch, cpcb);
+
+        if (!guide) {
+          heading.textContent = `No exact item entry for “${query}”`;
+          intro.textContent = `This guide does not have a verified component record for that specific item, so it will not guess what is inside or claim a reusable-parts percentage.`;
+          guidance.textContent = condition === "unsafe"
+            ? `${ageText} is not an expiry date. Stop using or charging a damaged item; do not dismantle it. If a battery is swollen, hot or leaking, keep it away from heat and contact an authorised collection point for handling instructions.`
+            : condition === "working"
+              ? `${ageText} is useful context, not a disposal deadline. If it works safely, continue using it or consider repair, resale or donation; age alone cannot predict remaining life.`
+              : `${ageText} is not enough to decide whether the item is worth repairing. Ask a qualified repairer to assess safety, parts availability and repair options.`;
+          result.append(heading, intro, guidance);
+          const genericHeading = document.createElement("h3");
+          genericHeading.textContent = "A safe route for an unlisted electronic";
+          const genericList = document.createElement("ul");
+          ["Try continued use, repair or a second owner before recycling when the item is safe.", "Remove personal data from devices that store it; do not dismantle appliances or batteries yourself.", "If reuse is not practical, ask a producer take-back, refurbisher or recycler registered under India's E-Waste (Management) Rules, 2022 whether it accepts this exact item."].forEach((tip) => {
+            const li = document.createElement("li");
+            li.textContent = tip;
+            genericList.append(li);
+          });
+          result.append(genericHeading, genericList, sources);
+          output.replaceChildren(result);
+          output.hidden = false;
+          return;
+        }
+
+        heading.textContent = `Inside a typical ${guide.name}`;
+        intro.textContent = `Category-level overview for “${query}”. Components and reuse options differ by exact model, design and condition. ${ageText} is not a fixed product expiry.`;
+        if (condition === "unsafe") {
+          guidance.textContent = `Safety first: stop using it. If the device or battery is hot, swollen, leaking or physically damaged, do not charge, puncture or dismantle it. Keep it away from heat and ask an authorised collection point for safe handling.`;
+        } else if (condition === "working") {
+          guidance.textContent = `Next step: keep using it safely, or consider repair, resale or donation. Age by itself is not a reason to replace a working device; remaining life needs a model and condition assessment.`;
+        } else {
+          guidance.textContent = `Next step: get a repair assessment before disposal. If safe and repairable, reuse tested compatible parts; if repair is not practical, remove personal data where relevant and arrange registered take-back.`;
+        }
+        result.append(heading, intro, guidance);
+        const componentsHeading = document.createElement("h3");
+        componentsHeading.textContent = "Common components and possible second lives";
+        const componentList = document.createElement("div");
+        componentList.className = "component-list";
+        guide.components.forEach(([name, reuse]) => {
+          const component = document.createElement("div");
+          component.className = "component-item";
+          const componentName = document.createElement("strong");
+          componentName.textContent = name;
+          const componentReuse = document.createElement("span");
+          componentReuse.textContent = reuse;
+          component.append(componentName, componentReuse);
+          componentList.append(component);
+        });
+        result.append(componentsHeading, componentList);
+        const safetyHeading = document.createElement("h3");
+        safetyHeading.textContent = "Before you pass it on";
+        const safetyList = document.createElement("ul");
+        guide.safety.forEach((tip) => {
+          const li = document.createElement("li");
+          li.textContent = tip;
+          safetyList.append(li);
+        });
+        if (guide.dataBearing) {
+          const li = document.createElement("li");
+          li.textContent = "For devices holding personal data, back up what you need, sign out and securely erase data before reuse or recycling.";
+          safetyList.append(li);
+        }
+        result.append(safetyHeading, safetyList);
+        const amountHeading = document.createElement("h3");
+        amountHeading.textContent = "How much can be reused?";
+        const amountNote = document.createElement("p");
+        amountNote.className = "result-intro";
+        amountNote.textContent = "There is no reliable universal percentage for this product category. A repairer or recycler must inspect and test the exact model; a listed component is a possible route, not a promise that it is reusable.";
+        const disposalHeading = document.createElement("h3");
+        disposalHeading.textContent = "If it cannot be reused";
+        const disposalNote = document.createElement("p");
+        disposalNote.className = "result-intro";
+        disposalNote.textContent = guide.regulation === "battery"
+          ? "Use the collection route for the applicable battery type under India's Battery Waste Management Rules, 2022. Confirm the current registered handler, accepted chemistry and safe transport instructions before visiting."
+          : "Ask a producer take-back, refurbisher or recycler registered under India's E-Waste (Management) Rules, 2022 whether it accepts this item. Confirm current registration and acceptance before visiting.";
+        result.append(amountHeading, amountNote, disposalHeading, disposalNote, sources);
+        output.replaceChildren(result);
+        output.hidden = false;
+      });
+
+      const questions = [
+        { prompt: "What is the best first option for a device that still works?", options: ["Throw it in mixed waste", "Repair it or pass it on safely", "Dismantle it at home"], answer: 1, why: "Repair and reuse can extend a device's useful life. Protect your data before handing it on." },
+        { prompt: "Where should covered e-waste go when it cannot be reused?", options: ["A registered producer, refurbisher or recycler", "Any roadside scrap pile", "The household rubbish bin"], answer: 0, why: "The E-Waste (Management) Rules, 2022 use registered channels for covered e-waste." },
+        { prompt: "What should you do with a swollen battery?", options: ["Puncture it to release pressure", "Keep charging it until empty", "Avoid handling it and ask an authorised point for instructions"], answer: 2, why: "A swollen battery can be hazardous. Do not puncture, charge or put it in household waste." },
+        { prompt: "Before giving away a personal phone, what should you do?", options: ["Remove your accounts and personal data", "Leave your accounts signed in", "Only remove the case"], answer: 0, why: "Back up what you need, sign out, remove SIM or memory cards and factory-reset the phone." }
+      ];
+      const quizPrompt = document.querySelector("#quiz-question");
+      const quizOptions = document.querySelector("#quiz-options");
+      const quizProgress = document.querySelector("#quiz-progress");
+      const quizScore = document.querySelector("#quiz-score");
+      const quizFeedback = document.querySelector("#quiz-feedback");
+      const quizNext = document.querySelector("#quiz-next");
+      const quizResult = document.querySelector("#quiz-result");
+      let questionIndex = 0;
+      let score = 0;
+      let answered = false;
+      function renderQuestion() {
+        answered = false;
+        quizResult.textContent = "";
+        quizFeedback.textContent = "";
+        quizNext.disabled = true;
+        quizNext.textContent = questionIndex === questions.length - 1 ? "See my result →" : "Next question →";
+        quizProgress.textContent = `Question ${questionIndex + 1} of ${questions.length}`;
+        quizScore.textContent = `Score: ${score}`;
+        quizPrompt.textContent = questions[questionIndex].prompt;
+        quizOptions.replaceChildren();
+        questions[questionIndex].options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "quiz-option";
+          button.textContent = option;
+          button.addEventListener("click", () => {
+            if (answered) return;
+            answered = true;
+            const correct = index === questions[questionIndex].answer;
+            if (correct) score += 1;
+            [...quizOptions.children].forEach((choice, choiceIndex) => {
+              choice.disabled = true;
+              if (choiceIndex === questions[questionIndex].answer) choice.classList.add("correct");
+              else if (choiceIndex === index) choice.classList.add("incorrect");
+            });
+            quizScore.textContent = `Score: ${score}`;
+            quizFeedback.textContent = `${correct ? "That's right. " : "Not quite. "}${questions[questionIndex].why}`;
+            quizNext.disabled = false;
+          });
+          quizOptions.append(button);
+        });
+      }
+      quizNext.addEventListener("click", () => {
+        if (quizNext.textContent.startsWith("Start")) {
+          questionIndex = 0;
+          score = 0;
+          renderQuestion();
+          return;
+        }
+        if (!answered) return;
+        if (questionIndex < questions.length - 1) {
+          questionIndex += 1;
+          renderQuestion();
+          return;
+        }
+        quizPrompt.textContent = "That's the route to a better electronics cycle.";
+        quizOptions.replaceChildren();
+        quizProgress.textContent = "Quiz complete";
+        quizFeedback.textContent = `You scored ${score} out of ${questions.length}. Explore the guide for more practical tips.`;
+        quizResult.textContent = "";
+        quizNext.disabled = false;
+        quizNext.textContent = "Start again";
+      });
+      renderQuestion();
+
+      const assistantForm = document.querySelector("#assistant-form");
+      const assistantInput = document.querySelector("#assistant-question");
+      const assistantOutput = document.querySelector("#assistant-output");
+      function answerQuestion(question) {
+        const text = question.toLocaleLowerCase("en-IN");
+        let response;
+        if (/swollen|damaged battery|leaking battery/.test(text)) {
+          response = ["For a swollen or damaged battery, do not charge, puncture, crush or put it in household waste. Keep it away from heat and contact an authorised collection point for safe handling instructions.", "disposal"];
+        } else if (/phone|data|wipe|personal|account/.test(text)) {
+          response = ["Back up the files you need, sign out of accounts, remove SIM and memory cards, then factory-reset the device. Ask the receiving provider about secure data handling if it cannot be reset.", "disposal"];
+        } else if (/repair|reuse|donat|refurbish|working/.test(text)) {
+          response = ["If the device is safe and working, consider repair, donation or refurbishment before recycling. Clear personal data before passing on devices that store it.", "reuse"];
+        } else if (/where|centre|location|near|laptop|recycl|dispose|return/.test(text)) {
+          response = ["Use a producer take-back, refurbisher or recycler registered under India's E-Waste (Management) Rules, 2022. You can search an area here, but map results are not verified; confirm registration and accepted items with CPCB resources.", "locator"];
+        } else {
+          response = ["Try asking about repair, reuse, phone data, batteries or recycling. For official requirements, check CPCB's current e-waste guidance.", "about"];
+        }
+        const paragraph = document.createElement("p");
+        paragraph.className = "assistant-answer";
+        const label = document.createElement("strong");
+        label.textContent = "Guide response";
+        paragraph.append(label, response[0]);
+        const linkParagraph = document.createElement("p");
+        const link = document.createElement("a");
+        link.href = `#${response[1]}`;
+        link.textContent = "Explore this topic →";
+        linkParagraph.append(link);
+        assistantOutput.replaceChildren(paragraph, linkParagraph);
+        assistantOutput.hidden = false;
+      }
+      assistantForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!assistantInput.reportValidity()) return;
+        answerQuestion(assistantInput.value.trim());
+      });
+      document.querySelectorAll(".assistant-prompts button").forEach((button) => {
+        button.addEventListener("click", () => {
+          assistantInput.value = button.dataset.question;
+          answerQuestion(assistantInput.value);
+        });
+      });
+
+      document.querySelector("#contact-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const status = document.querySelector("#contact-status");
+        if (!form.reportValidity()) return;
+        status.textContent = "Your message passes the form checks, but this demo has no email or server connection. Nothing was sent or saved. Connect a backend before using this form to receive feedback.";
+      });
+    })();
+  </script>
+</body>
+</html>
